@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAVO Los Angeles | Dress Code</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;background:#0b0b0b;color:#eee;font-family:'Open Sans',sans-serif;overflow-x:hidden;
+}
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 3rem;background:rgba(0,0,0,0.85);backdrop-filter:blur(6px);
+  border-bottom:1px solid #d4af37;
+}
+nav h1{
+  font-family:'Playfair Display',serif;font-size:1.8rem;letter-spacing:2px;color:#d4af37;
+  cursor:pointer;transition:all .6s;
+}
+nav h1:hover{
+  color:#fff;
+  text-shadow:0 0 8px #d4af37,0 0 16px #d4af37;
+}
+nav ul{
+  list-style:none;display:flex;gap:2rem;margin:0;padding:0;
+}
+nav a{
+  color:#eee;text-decoration:none;font-weight:500;font-size:.95rem;transition:color .3s;
+}
+nav a:hover{
+  color:#d4af37;
+  text-shadow:0 0 6px #d4af37;
+}
+header{
+  background-image:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.8)),url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1800&q=80');
+  background-size:cover;background-position:center;
+  text-align:center;padding:12rem 2rem 6rem;color:#fff;
+  animation:fadeIn 1.2s ease-in;
+}
+header h2{
+  font-family:'Playfair Display',serif;font-size:3.2rem;letter-spacing:4px;color:#d4af37;margin-bottom:.8rem;
+}
+header p{font-size:1.2rem;color:#ddd;}
+main{max-width:900px;margin:4rem auto;padding:0 2rem;animation:fadeInUp 1.5s ease-out;}
+h3{font-family:'Playfair Display',serif;color:#d4af37;font-size:1.8rem;margin-top:2.5rem;}
+p,li{font-size:1.05rem;color:#ccc;}
+ul{margin-left:1.5rem;} li{margin-bottom:.6rem;}
+.divider{height:1px;background:#333;margin:2.5rem 0;}
+footer{text-align:center;padding:3rem 1rem;font-size:.95rem;color:#aaa;border-top:1px solid #222;}
+a{color:#d4af37;text-decoration:none;} a:hover{text-decoration:underline;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+#musicBtn{
+  background:none;border:1px solid #d4af37;color:#d4af37;
+  padding:.4rem .9rem;border-radius:20px;cursor:pointer;font-size:.9rem;
+  transition:all .3s;
+}
+#musicBtn:hover{
+  background:#d4af37;color:#000;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>LAVO</h1>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Menu</a></li>
+    <li><a href="#">Reservations</a></li>
+    <li><a href="#">Dress Code</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button id="musicBtn">🎵 Play Music</button>
+</nav>
+
+<header>
+  <h2>Dress Code Policy</h2>
+  <p>Luxury dining meets timeless style in the heart of West Hollywood.</p>
+</header>
+
+<main>
+  <section>
+    <p>
+      Welcome to <strong>LAVO Los Angeles</strong> — where culinary excellence and style converge.
+      To preserve our elevated atmosphere, we kindly ask guests to follow our dress standards.
+    </p>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <h3>🥂 Dress Code Guidelines</h3>
+    <ul>
+      <li><strong>Men:</strong> Collared shirts, fitted trousers or dark denim, and polished dress shoes. Jackets recommended after 6 PM.</li>
+      <li><strong>Women:</strong> Chic cocktail dresses, upscale separates, or tailored jumpsuits. Heels or elegant flats preferred.</li>
+      <li><strong>Non-binary guests:</strong> Stylish, refined attire consistent with the ambiance.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🚫 Not Permitted</h3>
+    <ul>
+      <li>Athletic wear, hoodies, or sweatpants</li>
+      <li>Baseball caps, beanies, or visors</li>
+      <li>Ripped or distressed denim</li>
+      <li>Flip-flops, slides, or athletic sneakers</li>
+      <li>Overly casual or revealing outfits</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>✨ Our Atmosphere</h3>
+    <p>
+      LAVO Los Angeles embraces bold sophistication and modern luxury.
+      Guests are encouraged to express their personal style within our elevated setting.
+      Management reserves the right to enforce this policy to ensure a refined experience for all.
+    </p>
+  </section>
+</main>
+
+<footer>
+  📍 9201 Sunset Blvd, West Hollywood, CA 90069<br>
+  📞 (310) 555-LAVO<br>
+  🌐 <a href="#">www.lavolosangeles.com</a>
+</footer>
+
+<!-- background music (optional) -->
+<audio id="bgmusic" loop>
+  <!-- Replace 'lounge.mp3' with any mp3 file you keep in the same folder -->
+  <source src="lounge.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const btn=document.getElementById('musicBtn');
+const music=document.getElementById('bgmusic');
+let playing=false;
+btn.addEventListener('click',()=>{
+  if(!playing){music.play();btn.textContent='⏸ Pause Music';}
+  else{music.pause();btn.textContent='🎵 Play Music';}
+  playing=!playing;
+});
+</script>
+
+</body>
+</html>
